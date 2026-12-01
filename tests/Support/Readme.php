@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace SinaSaeedi\RuntimeMcp\Tests\Support;
 
+use FilesystemIterator;
 use PHPUnit\Framework\Assert;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use RuntimeException;
 use SinaSaeedi\RuntimeMcp\Plugins\PluginRegistry;
 use SinaSaeedi\RuntimeMcp\Prompts\Contracts\RuntimePrompt;
 use SinaSaeedi\RuntimeMcp\Tools\Contracts\RuntimeTool;
+use SplFileInfo;
 use Symfony\Component\Yaml\Yaml;
 
 /**
  * 01-31: reads the package's own Markdown files (README.md, docs/) for the docs tests in tests/Feature/Docs/. Every path
  * is relative to the package root, never to the Testbench app. 01-32 reuses FORBIDDEN, the block and table readers and
- * the links reader for docs/.
+ * the links reader for docs/, and adds docs(), resolve(), headings() and configKeys().
  */
 final class Readme
 {
@@ -36,11 +40,11 @@ final class Readme
     ];
 
     /**
-     * Links of README.md to files that later work writes (the docs, the security policy, the changelog, the recorded
-     * GIF). A link to any other missing file fails. 01-32's link test takes over when these files exist.
+     * Links of README.md and docs/ to files that later work writes (the security policy, the changelog, the recorded
+     * GIF), relative to the package root. A link to any other missing file fails. 01-33 removes SECURITY.md and
+     * CHANGELOG.md when it writes them, and the GIF when Sina records it.
      */
     public const PENDING = [
-        'docs/threat-model.md',
         'SECURITY.md',
         'CHANGELOG.md',
         'docs/assets/failed-jobs.gif',
@@ -73,8 +77,8 @@ final class Readme
     {
         $start = "<!-- {$name}:start -->";
         $end = "<!-- {$name}:end -->";
-        Assert::assertSame(1, substr_count($text, $start), "README.md must hold {$start} once.");
-        Assert::assertSame(1, substr_count($text, $end), "README.md must hold {$end} once.");
+        Assert::assertSame(1, substr_count($text, $start), "The text must hold {$start} once.");
+        Assert::assertSame(1, substr_count($text, $end), "The text must hold {$end} once.");
         $from = (int) strpos($text, $start) + strlen($start);
 
         return trim(substr($text, $from, (int) strpos($text, $end) - $from));
@@ -194,6 +198,126 @@ final class Readme
             $matches[1],
             fn (string $target): bool => preg_match('#^[a-z][a-z0-9+.-]*:#i', $target) !== 1 && ! str_starts_with($target, '#'),
         ));
+    }
+
+    /**
+     * 01-32: every Markdown file under docs/ (also docs/assets/), relative to the package root, sorted.
+     *
+     * @return list<string>
+     */
+    public static function docs(): array
+    {
+        $files = [];
+        $root = self::root();
+        $items = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/docs', FilesystemIterator::SKIP_DOTS));
+
+        foreach ($items as $item) {
+            if ($item instanceof SplFileInfo && $item->isFile() && $item->getExtension() === 'md') {
+                $files[] = substr($item->getPathname(), strlen($root) + 1);
+            }
+        }
+
+        sort($files);
+
+        return $files;
+    }
+
+    /**
+     * 01-32: the path of a relative link target, from the file that holds it, relative to the package root: `.` and
+     * `..` resolved, a trailing `/` dropped. "docs/install.md" + "../SECURITY.md" is "SECURITY.md". Null when the target
+     * leaves the package root.
+     */
+    public static function resolve(string $file, string $target): ?string
+    {
+        $parts = [];
+        $dir = dirname($file);
+
+        foreach (explode('/', ($dir === '.' ? '' : $dir.'/').$target) as $part) {
+            if ($part === '' || $part === '.') {
+                continue;
+            }
+
+            if ($part === '..') {
+                if ($parts === []) {
+                    return null;
+                }
+
+                array_pop($parts);
+
+                continue;
+            }
+
+            $parts[] = $part;
+        }
+
+        return implode('/', $parts);
+    }
+
+    /**
+     * 01-32: every heading of a Markdown text, outside fenced code blocks: [level, text], in order.
+     *
+     * @return list<array{int, string}>
+     */
+    public static function headings(string $text): array
+    {
+        $headings = [];
+        $fenced = false;
+
+        foreach (explode("\n", $text) as $line) {
+            if (str_starts_with(ltrim($line), '```')) {
+                $fenced = ! $fenced;
+
+                continue;
+            }
+
+            if (! $fenced && preg_match('/^(#{1,6}) (.+)$/', $line, $match) === 1) {
+                $headings[] = [strlen($match[1]), $match[2]];
+            }
+        }
+
+        return $headings;
+    }
+
+    /**
+     * 01-32: every leaf key of config/runtime-mcp.php as a dotted path, in file order. The walk goes into an array with
+     * string keys (`auth`, `database`, `plugins`); a list, an empty array and a scalar are leaves, and so is
+     * `rate_limits.per_tool`, whose keys are tool names.
+     *
+     * @return list<string>
+     */
+    public static function configKeys(): array
+    {
+        $config = require self::root().'/config/runtime-mcp.php';
+        Assert::assertIsArray($config, 'config/runtime-mcp.php returns no array.');
+
+        return self::leaves($config, '');
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $value
+     * @return list<string>
+     */
+    private static function leaves(array $value, string $prefix): array
+    {
+        $keys = [];
+
+        foreach ($value as $key => $item) {
+            if (! is_string($key)) {
+                continue;
+            }
+
+            $path = $prefix.$key;
+
+            if (is_array($item) && $item !== [] && ! array_is_list($item) && $path !== 'rate_limits.per_tool') {
+                $keys = [...$keys, ...self::leaves($item, $path.'.')];
+
+                continue;
+            }
+
+            $keys[] = $path;
+        }
+
+        return $keys;
     }
 
     /**
