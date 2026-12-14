@@ -228,7 +228,7 @@ Your own MCP servers stay as they are, and their tokens do not open this endpoin
 | [`skylence/laravel-telescope-mcp`](https://github.com/skylence-org/laravel-telescope-mcp) | Inside your Laravel app, over STDIO or HTTP | Telescope entries: overview, requests, queries, exceptions, jobs, cache, logs | You | — | — | MIT |
 <!-- comparison:end -->
 
-As of 2026-12-09. "—" means the product's own pages do not say. Sources:
+As of 2026-12-14. "—" means the product's own pages do not say. Sources:
 [laravel/mcp docs](https://laravel.com/docs/13.x/mcp),
 [laravel/mcp repository](https://github.com/laravel/mcp),
 [Nightwatch MCP server](https://nightwatch.laravel.com/docs/mcp-server),
