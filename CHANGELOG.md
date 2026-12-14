@@ -8,8 +8,10 @@ to it needs a new major version.
 
 ## [Unreleased]
 
-The first release, planned as `1.0.0-beta.1`: a safe, read-only MCP server for a running Laravel app. The server
-enforces the limits, not the agent.
+## [1.0.0-beta.1] - 2026-12-14
+
+The first beta release: a safe, read-only MCP server for a running Laravel app. The server enforces the limits, not
+the agent.
 
 ### Added
 
@@ -75,4 +77,5 @@ From `1.0.0`, a change to any of these needs a new major version:
   `SinaSaeedi\RuntimeMcp\Testing\RuntimeMcp`.
 - **The command names** above.
 
-[Unreleased]: https://github.com/sinasaeedi/laravel-runtime-mcp/commits/main
+[Unreleased]: https://github.com/sinasaeedi/laravel-runtime-mcp/compare/v1.0.0-beta.1...HEAD
+[1.0.0-beta.1]: https://github.com/sinasaeedi/laravel-runtime-mcp/releases/tag/v1.0.0-beta.1
