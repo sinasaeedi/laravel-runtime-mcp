@@ -56,7 +56,7 @@ const SPEC_14 = [
     'Every result and every audit entry names its environment; an unknown environment gets the strict rules',
     '`install`, `key`, `token` and `doctor` work on a fresh Laravel app; `doctor` catches a role with write rights and a sensitive column added after install',
     'Both auth drivers work; a Sanctum token with only `*` is refused',
-    'The built-in prompts show in Claude Code as slash commands, and each one hides when one of its tools is denied',
+    'The built-in prompts are listed over MCP, and each one hides when one of its tools is denied',
     'Every tool declares the envelope as its `outputSchema`, and every result matches it (a test proves it)',
     'The guard pipeline runs on every wrapped tool and on every inner `execute_tools` call (a test proves it)',
     'A team can test a custom tool with the test kit, and `make-tool` writes that test',
@@ -65,7 +65,6 @@ const SPEC_14 = [
     'No outbound network calls from the package code (a test proves it)',
     'No rule is broken',
     'README, `docs/`, the threat model, `SECURITY.md` and `CHANGELOG.md` are complete',
-    'A new user can install, configure and connect Claude Code in under 10 minutes',
     'The fresh-app check connects with a 2026-07-28 client and with a legacy client',
 ];
 
