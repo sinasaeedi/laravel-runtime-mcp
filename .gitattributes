@@ -7,3 +7,5 @@
 /phpunit.xml        export-ignore
 /pint.json          export-ignore
 /docs/assets        export-ignore
+/release            export-ignore
+/scripts            export-ignore
