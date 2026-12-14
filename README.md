@@ -223,13 +223,14 @@ Your own MCP servers stay as they are, and their tokens do not open this endpoin
 | **Runtime MCP** (this package) | Inside your Laravel app, on dev, staging and production | The app's database through a read-only role, queues and failed jobs, log files, allow-listed model records, app facts | You | Free | By the server: a read-only database role with column grants, a read-only transaction around app code, default-deny Gates | MIT |
 | [`laravel/mcp`](https://laravel.com/docs/13.x/mcp) | Inside your Laravel app | What the tools you write read | You | — | By the code of each tool you write; the `IsReadOnly` annotation is a hint to the client | MIT |
 | [Laravel Nightwatch MCP](https://nightwatch.laravel.com/docs/mcp-server) | A remote server, `https://nightwatch.laravel.com/mcp` | Nightwatch data: applications, issues, stack traces, occurrence statistics | Nightwatch (fully managed) | Nightwatch plans, from a free plan; the pricing page does not name the MCP server | Not read-only: it can update an issue's status and add comments, logged in the issue history | — |
-| [Laravel Boost](https://laravel.com/docs/13.x/boost) | Your machine, for local development (installed with `--dev`) | App info, database connections, schema and queries, log entries and the last error, browser logs, Laravel docs search | You | — | — | MIT |
+| [Laravel Boost](https://laravel.com/docs/13.x/boost) | Your machine, for local development (installed with `--dev`) | Database connections, schema and queries, log entries and the last error, browser logs, Laravel docs search | You | — | — | MIT |
 | [`lucianotonet/laravel-telescope-mcp`](https://github.com/lucianotonet/laravel-telescope-mcp) | Inside your Laravel app (installed with `--dev`), over STDIO or HTTP | Telescope entries (19 tools: requests, queries, exceptions, logs, jobs, mail and more) | You | — | —; one tool (Prune) removes old Telescope entries, and the HTTP endpoint has no auth by default | MIT |
 | [`skylence/laravel-telescope-mcp`](https://github.com/skylence-org/laravel-telescope-mcp) | Inside your Laravel app, over STDIO or HTTP | Telescope entries: overview, requests, queries, exceptions, jobs, cache, logs | You | — | — | MIT |
 <!-- comparison:end -->
 
-As of 2026-11-27. "—" means the product's own pages do not say. Sources:
+As of 2026-12-09. "—" means the product's own pages do not say. Sources:
 [laravel/mcp docs](https://laravel.com/docs/13.x/mcp),
+[laravel/mcp repository](https://github.com/laravel/mcp),
 [Nightwatch MCP server](https://nightwatch.laravel.com/docs/mcp-server),
 [Nightwatch pricing](https://laravel.com/nightwatch/pricing),
 [Boost docs](https://laravel.com/docs/13.x/boost),
@@ -245,7 +246,7 @@ data. Runtime MCP answers questions about a running app on a deployed server, un
 
 <!-- requirements:start -->
 - PHP 8.2, 8.3, 8.4 and 8.5 (Laravel 13 needs PHP 8.3 or later)
-- Laravel 12 (from 12.71.0) and 13 (from 13.40.0)
+- Laravel 12 (from 12.74.0) and 13 (from 13.44.1)
 - PostgreSQL 17, MySQL 8.4, MariaDB 10.11 and 11.4
 <!-- requirements:end -->
 
