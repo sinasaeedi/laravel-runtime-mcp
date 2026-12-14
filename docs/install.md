@@ -5,7 +5,7 @@ your app, unless the step says "on your own machine".
 
 ## Requirements
 
-PHP 8.2 or later, Laravel 12 (from 12.74.0) or 13 (from 13.44.1), and PostgreSQL, MySQL or MariaDB for the database
+PHP 8.2 or later, Laravel 12 (from 12.77.0) or 13 (from 13.46.0), and PostgreSQL, MySQL or MariaDB for the database
 tools. The [README](../README.md#requirements) lists the exact versions CI tests.
 
 ## 1. Install the package

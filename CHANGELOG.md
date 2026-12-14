@@ -42,7 +42,7 @@ enforces the limits, not the agent.
 
 <!-- requirements:start -->
 - PHP 8.2, 8.3, 8.4 and 8.5 (Laravel 13 needs PHP 8.3 or later)
-- Laravel 12 (from 12.74.0) and 13 (from 13.44.1)
+- Laravel 12 (from 12.77.0) and 13 (from 13.46.0)
 - PostgreSQL 17, MySQL 8.4, MariaDB 10.11 and 11.4
 <!-- requirements:end -->
 
