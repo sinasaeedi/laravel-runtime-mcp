@@ -35,7 +35,7 @@ it('DL1 links only to files that exist, or that later work writes, and to anchor
                 continue;
             }
 
-            if (in_array($path, Readme::PENDING, true)) {
+            if (in_array($path, Readme::pending(), true)) {
                 continue;
             }
 

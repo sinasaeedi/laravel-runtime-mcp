@@ -43,7 +43,7 @@ A local agent can also start the server through Artisan over STDIO: see [Auth an
 | `2025-11-25`, `2025-06-18`, `2025-03-26` | the `initialize` handshake |
 
 A client that sends an older version (for example `MCP-Protocol-Version: 2024-11-05`) gets HTTP 400 with code
-`-32022`. The list comes from `laravel/mcp` (from v1.1.0, the package's floor) and can grow with a later `laravel/mcp`
+`-32022`. The list comes from `laravel/mcp` (`2025-03-26` from v1.1.0; the package needs v1.2.1 or later) and can grow with a later `laravel/mcp`
 release; the package has no protocol-version logic of its own.
 
 - A request with the `_meta` keys `io.modelcontextprotocol/protocolVersion` and

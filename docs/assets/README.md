@@ -89,7 +89,18 @@ errors.
   `php artisan runtime-mcp:key sina` prints:
   `claude mcp add --transport http myapp-staging http://staging.example.test:8000/mcp --header "Authorization: Bearer rmcp_…"`.
   Put that key's `RUNTIME_MCP_API_KEYS` value in the app's `.env` first.
-- Approve each tool call when Claude Code asks, so the viewer sees the tool names.
+- Start Claude Code with only the server's tools, in manual mode:
+
+  ```bash
+  claude --tools "" --permission-mode manual \
+    --append-system-prompt "Use only the myapp-staging tools. Keep each answer under 10 lines. Summarize a stack trace in one line."
+  ```
+
+  `--tools ""` turns off the built-in tools. Without it, an agent on the same machine reads the job's source file from
+  the disk, and the recording shows an agent that goes around the server. Manual mode asks before each tool call, so
+  the viewer sees the tool names: approve each one. The appended prompt keeps the answers short; it must not mention
+  "rules", or the agent says that a rule hides the stack trace, which the package does not do.
+- Put the app in a folder without your name in its path, for example `/var/www/myapp`: the stack trace shows it.
 
 ## The three prompts
 
@@ -107,3 +118,7 @@ Type each one, and wait for the answer before the next:
 
 Trim the pauses, keep it under 30 seconds and under about 5 MB, and save it as `docs/assets/failed-jobs.gif`. Never
 record a real key: blur or crop the `claude mcp add` line if it is on screen.
+
+The current GIF was cut from an 80-second recording like this: the typing at 4 times its speed, the waits and approvals
+at 6 times, each answer for 3 seconds at normal speed, the window frame cropped, then 800 pixels wide at 12 frames a
+second (`ffmpeg` for the cuts, `gifski --quality 80` for the GIF): 24.5 seconds, 2.4 MB.

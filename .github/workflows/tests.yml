@@ -61,6 +61,9 @@ jobs:
           coverage: none
       - name: Install Laravel ${{ matrix.laravel }}
         run: |
+          # Pint runs only in the static job. Every Pint release that supports PHP 8.2 has a security advisory
+          # (<1.32.2), and Composer 2.9+ refuses it, so this job does not install Pint.
+          composer remove --dev laravel/pint --no-update --no-interaction
           composer require --dev "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-update --no-interaction
           composer update --prefer-dist --no-interaction --no-progress
       - name: Fast suites
@@ -84,7 +87,8 @@ jobs:
           php-version: '8.2'
           extensions: curl, mbstring, pdo_sqlite, pdo_pgsql, pdo_mysql, sockets
           coverage: none
-      # The Laravel 12 floor (^12.71.0) is the first 12.x release with no security advisory (CVE-2026-128083):
+      # The Laravel 12 floor (^12.77.0) and the laravel/mcp floor (^1.2.1) are the first releases with no security
+      # advisory (the laravel/framework advisories of 2026-12-09; laravel/mcp's client SSRF, PKSA-dy2g-9q4m-kp74):
       # Composer 2.9+ will not install an insecure version, so a lower floor could not be proved here.
       # composer.json also sets a dev floor for guzzlehttp/promises (^2.0.3): with Composer < 2.9,
       # --prefer-lowest picks 1.5.3, whose PromiseInterface::wait() does not match Laravel's FluentPromise.
@@ -92,6 +96,9 @@ jobs:
       # writing to a deleted log file, so audit entries could be lost with no error.
       - name: Install the lowest versions
         run: |
+          # Pint runs only in the static job. Every Pint release that supports PHP 8.2 has a security advisory
+          # (<1.32.2), and Composer 2.9+ refuses it, so this job does not install Pint.
+          composer remove --dev laravel/pint --no-update --no-interaction
           composer require --dev "laravel/framework:12.*" "orchestra/testbench:^10.8" --no-update --no-interaction
           composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction --no-progress
       - name: Fast suites

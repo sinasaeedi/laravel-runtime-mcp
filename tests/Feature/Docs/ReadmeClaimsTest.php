@@ -137,7 +137,7 @@ it('RC8 links only to files that exist, or that later work writes, and to anchor
             $anchor = $parts[1] ?? null;
             $relative = $dir === '.' ? $path : $dir.'/'.$path;
 
-            if (in_array($relative, Readme::PENDING, true)) {
+            if (in_array($relative, Readme::pending(), true)) {
                 continue;
             }
 
@@ -149,7 +149,7 @@ it('RC8 links only to files that exist, or that later work writes, and to anchor
         }
     }
 
-    expect(array_filter(Readme::PENDING, fn (string $path): bool => ! str_contains(Readme::read(), "]({$path}")))->toBe([]);
+    expect(array_filter(Readme::pending(), fn (string $path): bool => ! str_contains(Readme::read(), "]({$path}")))->toBe([]);
 });
 
 it('RC9 compares the five products of spec 9.1 (both telescope packages), with no empty cell and a dated list of sources', function () {

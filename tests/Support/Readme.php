@@ -40,15 +40,21 @@ final class Readme
     ];
 
     /**
-     * Links of README.md and docs/ to files that later work writes (the security policy, the changelog, the recorded
-     * GIF), relative to the package root. A link to any other missing file fails. 01-33 removes SECURITY.md and
-     * CHANGELOG.md when it writes them, and the GIF when Sina records it.
+     * Links of README.md and docs/ to files that later work writes, relative to the package root. A link to any other
+     * missing file fails. 01-33 wrote SECURITY.md and CHANGELOG.md and added the recorded GIF, so nothing waits now.
+     * The tests read it through pending(), whose type stays list<string> while the list is empty.
      */
-    public const PENDING = [
-        'SECURITY.md',
-        'CHANGELOG.md',
-        'docs/assets/failed-jobs.gif',
-    ];
+    public const PENDING = [];
+
+    /**
+     * PENDING as a list of paths.
+     *
+     * @return list<string>
+     */
+    public static function pending(): array
+    {
+        return self::PENDING;
+    }
 
     public static function root(): string
     {
